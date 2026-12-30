@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:productes_app/screens/loading_screen.dart';
 import 'package:productes_app/services/products_service.dart';
 import 'package:productes_app/widgets/widgets.dart';
 import 'package:provider/provider.dart';
@@ -9,14 +10,18 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ProductsService productsService = Provider.of<ProductsService>(context);
+    if(productsService.isLoading) {
+      return const LoadingScreen();
+    }
+    
     return Scaffold(
       appBar: AppBar(
         title: Text('Productes'),
       ),
       body: ListView.builder(
-        itemCount: 10,
+        itemCount: productsService.products.length,
         itemBuilder: (BuildContext context, int index) => GestureDetector(
-          child: ProductCard(),
+          child: ProductCard(product: productsService.products[index]),
           onTap: () => Navigator.of(context).pushNamed('product'),
         ),
       ),

@@ -10,7 +10,7 @@ class Product {
   bool available;
   String name;
   String? picture;
-  int price;
+  double price;
 
   Product({
     this.id,
