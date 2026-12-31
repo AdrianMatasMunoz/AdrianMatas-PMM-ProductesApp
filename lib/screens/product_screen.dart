@@ -79,11 +79,17 @@ class _ProductScreenBody extends StatelessWidget {
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endDocked,
       floatingActionButton: FloatingActionButton(
-          child: Icon(Icons.save_outlined),
-          onPressed: (() {
-            if(!productFormProvider.isValidForm()) return;
-            productsService.saveOrCreateProduct(productFormProvider.tempProduct);
-          })),
+          child: productsService.isSaving
+            ? CircularProgressIndicator(color: Colors.white,)
+            : Icon(Icons.save_outlined),
+          onPressed: productsService.isSaving
+            ? null
+            : (() async {
+              if(!productFormProvider.isValidForm()) return;
+              final String? imageUrl = await productsService.uploadImage();
+              if(imageUrl != null) productFormProvider.tempProduct.picture = imageUrl;
+              productsService.saveOrCreateProduct(productFormProvider.tempProduct);
+            })),
     );
   }
 }

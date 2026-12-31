@@ -75,4 +75,29 @@ class ProductsService extends ChangeNotifier {
 
     notifyListeners();
   }
+
+  Future<String?> uploadImage() async {
+    if(picture == null) return null;
+
+    isSaving = true;
+    notifyListeners();
+
+    final Uri url = Uri.parse("https://res.cloudinary.com/vkqwnxst/image/upload/v1798718074/cpboet1q4uvlngthyxdn.gif");
+    final http.MultipartRequest uploadRequest = http.MultipartRequest("POST", url);
+    final http.MultipartFile file = await http.MultipartFile.fromPath("file", picture!.path);
+
+    uploadRequest.files.add(file);
+
+    final http.StreamedResponse streamResponse = await uploadRequest.send();
+    final http.Response response = await http.Response.fromStream(streamResponse);
+    if(response.statusCode != 200 && response.statusCode != 201) {
+      print("Error");
+      print(response.body);
+      return null;
+    }
+
+    picture = null;
+    final decodeData = json.decode(response.body);
+    return decodeData["secure_url"];
+  }
 }
