@@ -22,7 +22,10 @@ class HomeScreen extends StatelessWidget {
         itemCount: productsService.products.length,
         itemBuilder: (BuildContext context, int index) => GestureDetector(
           child: ProductCard(product: productsService.products[index]),
-          onTap: () => Navigator.of(context).pushNamed('product'),
+          onTap: () {
+            productsService.selectedProduct = productsService.products[index].copy();
+            Navigator.of(context).pushNamed('product');
+          },
         ),
       ),
       floatingActionButton: FloatingActionButton(

@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 class ProductsService extends ChangeNotifier {
   final String _baseURL = "adrianmatas-productesapp-default-rtdb.europe-west1.firebasedatabase.app";
   final List<Product> products = [];
+  late Product selectedProduct;
 
   bool isLoading = true;
 

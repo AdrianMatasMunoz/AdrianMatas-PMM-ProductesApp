@@ -57,10 +57,13 @@ class _BackgroudWidget extends StatelessWidget {
         width: double.infinity,
         height: 400,
         child: url == null
-        ? Image(image: AssetImage("assets/no-image.png"))
+        ? const Image(
+            image: AssetImage("assets/no-image.png"),
+            fit: BoxFit.cover
+          )
         : FadeInImage(
-            placeholder: AssetImage('assets/jar-loading.gif'),
-            image: NetworkImage(ur!),
+            placeholder: const AssetImage('assets/jar-loading.gif'),
+            image: NetworkImage(url!),
             fit: BoxFit.cover,
           ),
       ),
