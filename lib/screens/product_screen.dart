@@ -30,6 +30,8 @@ class _ProductScreenBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ProductFormProvider productFormProvider = Provider.of<ProductFormProvider>(context);
+
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
@@ -76,7 +78,8 @@ class _ProductScreenBody extends StatelessWidget {
       floatingActionButton: FloatingActionButton(
           child: Icon(Icons.save_outlined),
           onPressed: (() {
-            //TODO: Emmagatzemar producte
+            if(!productFormProvider.isValidForm()) return;
+            productsService.saveOrCreateProduct(productFormProvider.tempProduct);
           })),
     );
   }
@@ -95,6 +98,8 @@ class _ProductForm extends StatelessWidget {
         width: double.infinity,
         decoration: _buildBoxDecoration(),
         child: Form(
+          key: productFormProvider.formKey,
+          autovalidateMode: AutovalidateMode.onUserInteraction,
           child: Column(
             children: [
               SizedBox(height: 10),
@@ -146,7 +151,7 @@ class _ProductForm extends StatelessWidget {
   }
 
   BoxDecoration _buildBoxDecoration() => BoxDecoration(
-        color: Colors.white,
+        color: Colors.black,
         borderRadius: BorderRadius.only(
           bottomRight: Radius.circular(25),
           bottomLeft: Radius.circular(25),
