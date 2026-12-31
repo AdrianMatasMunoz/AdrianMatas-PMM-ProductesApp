@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 
 class ProductImage extends StatelessWidget {
@@ -17,23 +19,14 @@ class ProductImage extends StatelessWidget {
           child: ClipRRect(
             borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(25), topRight: Radius.circular(25)),
-            child: url != null
-              ? FadeInImage(
-                  placeholder: const AssetImage('assets/jar-loading.gif'),
-                  image: NetworkImage(url!),
-                  fit: BoxFit.cover
-                )
-              : const Image(
-                  image: AssetImage("assets/no-image.png"),
-                  fit: BoxFit.cover,
-                )
-            ),
+            child: getImatge(url),
+          )
         )
       ),
     );
   }
 
-  BoxDecoration _buildBoxDecoration() => BoxDecoration(
+  BoxDecoration _buildBoxDecoration() => const BoxDecoration(
           color: Colors.black,
           borderRadius: BorderRadius.only(
               topLeft: Radius.circular(25), topRight: Radius.circular(25)),
@@ -44,4 +37,24 @@ class ProductImage extends StatelessWidget {
               offset: Offset(0, 5),
             )
           ]);
+
+  Widget getImatge(String? pictureUrl) {
+    if(pictureUrl == null) {
+      return const Image(
+        image: AssetImage("assets/no-image.png"),
+        fit: BoxFit.cover,
+      );
+    }
+    else if(pictureUrl.startsWith("http")) {
+      return FadeInImage(
+        placeholder: const AssetImage('assets/jar-loading.gif'),
+        image: NetworkImage(pictureUrl),
+        fit: BoxFit.cover
+      );
+    }
+    return Image.file(
+      File(pictureUrl),
+      fit: BoxFit.cover,
+    );
+  }
 }

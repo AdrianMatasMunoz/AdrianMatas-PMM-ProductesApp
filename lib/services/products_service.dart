@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:productes_app/models/models.dart';
@@ -9,6 +10,7 @@ class ProductsService extends ChangeNotifier {
   final String _baseURL = "adrianmatas-productesapp-default-rtdb.europe-west1.firebasedatabase.app";
   final List<Product> products = [];
   late Product selectedProduct;
+  File? picture;
 
   bool isLoading = true;
   bool isSaving = true;
@@ -65,5 +67,12 @@ class ProductsService extends ChangeNotifier {
     products.add(product);
 
     return product.id!;
+  }
+
+  void updateSelectedImage(String path) {
+    picture = File.fromUri(Uri(path: path));
+    selectedProduct.picture = path;
+
+    notifyListeners();
   }
 }

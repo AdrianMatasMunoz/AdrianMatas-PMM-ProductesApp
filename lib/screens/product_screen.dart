@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:productes_app/models/models.dart';
 import 'package:productes_app/providers/product_form_provider.dart';
 import 'package:productes_app/services/products_service.dart';
@@ -55,8 +56,10 @@ class _ProductScreenBody extends StatelessWidget {
                   top: 60,
                   right: 20,
                   child: IconButton(
-                    onPressed: () {
-                      //TODO: Implementar funcionalitat de cercar imatge de la galeria
+                    onPressed: () async {
+                      final ImagePicker _picker = ImagePicker();
+                      final XFile? _imatge = await _picker.pickImage(source: ImageSource.camera);
+                      productsService.updateSelectedImage(_imatge!.path);
                     },
                     icon: Icon(
                       Icons.camera_alt_outlined,
