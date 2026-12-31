@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:productes_app/models/models.dart';
@@ -39,7 +38,7 @@ class ProductsService extends ChangeNotifier {
     notifyListeners();
 
     if(product.id == null) {
-
+      await createProduct(product);
     } else {
       await updateProduct(product);
     }
@@ -50,11 +49,20 @@ class ProductsService extends ChangeNotifier {
 
   Future<String> updateProduct(Product product) async {
     final Uri url = Uri.https(_baseURL, "products/${product.id}.json");
-    final http.Response response = await http.put(url, body: product.toJson());
-    final String decodeData = response.body;
+    await http.put(url, body: product.toJson());
 
     final int indexProducte = products.indexWhere(((element) => element.id == product.id));
     products[indexProducte] = product;
+
+    return product.id!;
+  }
+
+  Future<String> createProduct(Product product) async {
+    final Uri url = Uri.https(_baseURL, "products.json");
+    final http.Response response = await http.post(url, body: product.toJson());
+    final String id = json.decode(response.body)["name"];
+    product.id = id;
+    products.add(product);
 
     return product.id!;
   }
