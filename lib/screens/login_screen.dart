@@ -107,13 +107,25 @@ class _LoginForm extends StatelessWidget {
 
                       if (loginForm.isValidForm()) {
                         loginForm.isLoading = true;
-                        //Simulam una petició
+                        final bool success = await loginForm.attemptLogin();
                         await Future.delayed(Duration(seconds: 2));
                         loginForm.isLoading = false;
-                        Navigator.pushReplacementNamed(context, 'home');
+                        
+                        if(success) Navigator.pushReplacementNamed(context, 'home');
                       }
                     },
             ),
+            SizedBox(height: 10),
+            if(loginForm.loginError != LoginErrorType.none)
+              Text(
+                (loginForm.loginError == LoginErrorType.credentialError)
+                  ? "La contrasenya o el correu no són correctes."
+                  : "Hi ha hagut un error per part del servidor.",
+                style: const TextStyle(
+                  color: Colors.red,
+                  fontWeight: FontWeight.bold
+                ),
+              )
           ],
         ),
       ),

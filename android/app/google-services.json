@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "107089562186",
+    "firebase_url": "https://adrianmatas-productesapp-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "adrianmatas-productesapp",
+    "storage_bucket": "adrianmatas-productesapp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:107089562186:android:edf8270133214f59e5b4b3",
+        "android_client_info": {
+          "package_name": "com.example.productes_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCVrGDR31pUA8c-RgLROSmBbEE4GN9YFsU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
