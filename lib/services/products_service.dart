@@ -12,8 +12,8 @@ class ProductsService extends ChangeNotifier {
   late Product selectedProduct;
   File? picture;
 
-  bool isLoading = true;
-  bool isSaving = true;
+  bool isLoading = false;
+  bool isSaving = false;
 
   ProductsService(){
     loadProducts();
@@ -82,7 +82,7 @@ class ProductsService extends ChangeNotifier {
     isSaving = true;
     notifyListeners();
 
-    final Uri url = Uri.parse("https://res.cloudinary.com/vkqwnxst/image/upload/v1798718074/cpboet1q4uvlngthyxdn.gif");
+    final Uri url = Uri.parse("https://api.cloudinary.com/v1_1/vkqwnxst/image/upload?upload_preset=adrianmatas-shopapp");
     final http.MultipartRequest uploadRequest = http.MultipartRequest("POST", url);
     final http.MultipartFile file = await http.MultipartFile.fromPath("file", picture!.path);
 

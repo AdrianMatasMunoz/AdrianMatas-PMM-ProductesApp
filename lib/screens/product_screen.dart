@@ -160,7 +160,7 @@ class _ProductForm extends StatelessWidget {
   }
 
   BoxDecoration _buildBoxDecoration() => BoxDecoration(
-        color: Colors.black,
+        color: Colors.white,
         borderRadius: BorderRadius.only(
           bottomRight: Radius.circular(25),
           bottomLeft: Radius.circular(25),

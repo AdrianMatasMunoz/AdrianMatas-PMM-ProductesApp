@@ -29,7 +29,7 @@ class Product {
     available: json["available"],
     name: json["name"],
     picture: json["picture"],
-    price: json["price"],
+    price: (json["price"] as num).toDouble(), // Alguns valors s'interpretaven com a int i donava error
   );
 
   Map<String, dynamic> toMap() => {
