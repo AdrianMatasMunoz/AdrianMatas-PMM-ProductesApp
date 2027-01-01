@@ -2,6 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:productes_app/screens/product_screen.dart';
 import 'package:productes_app/screens/screens.dart';
+import 'package:productes_app/screens/signin_screen.dart';
 import 'package:provider/provider.dart';
 
 import 'services/services.dart';
@@ -33,6 +34,7 @@ class MyApp extends StatelessWidget {
       initialRoute: 'login',
       routes: {
         'login': (_) => LoginScreen(),
+        'signin': (_) => SigninScreen(),
         'home': (_) => HomeScreen(),
         'product': (_) => ProductScreen()
       },

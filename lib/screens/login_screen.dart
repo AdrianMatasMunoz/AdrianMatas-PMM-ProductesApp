@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:productes_app/providers/login_form_provider.dart';
+import 'package:productes_app/providers/providers.dart';
 import 'package:productes_app/ui/input_decorations.dart';
 import 'package:productes_app/widgets/widgets.dart';
 import 'package:provider/provider.dart';
@@ -30,8 +30,13 @@ class LoginScreen extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 50),
-              Text('Crear un nou compte',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              TextButton(
+                onPressed: () => Navigator.pushReplacementNamed(context, "signin"),
+                child: const Text(
+                  'Crear un nou compte',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)
+                ),
+              ),
               SizedBox(height: 30),
             ],
           ),
@@ -48,7 +53,6 @@ class _LoginForm extends StatelessWidget {
     return Container(
       child: Form(
         key: loginForm.formKey,
-        //TODO: Mantenir la referencia a la Key
         autovalidateMode: AutovalidateMode.onUserInteraction,
         child: Column(
           children: [
@@ -116,9 +120,9 @@ class _LoginForm extends StatelessWidget {
                     },
             ),
             SizedBox(height: 10),
-            if(loginForm.loginError != LoginErrorType.none)
+            if(loginForm.loginError != FormErrorType.none)
               Text(
-                (loginForm.loginError == LoginErrorType.credentialError)
+                (loginForm.loginError == FormErrorType.credentialError)
                   ? "La contrasenya o el correu no són correctes."
                   : "Hi ha hagut un error per part del servidor.",
                 style: const TextStyle(
